@@ -1,5 +1,6 @@
 ---
 name: personal-wiki
+version: 1.0.0
 description: |
   个人知识库（LLM Wiki）操作 skill。
   当用户提到以下意图时触发：
