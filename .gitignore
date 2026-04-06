@@ -1,0 +1,19 @@
+# .gitignore for personal-wiki-skill
+
+# Wiki content (personal data, do not commit)
+wiki/
+~/wiki/
+
+# IMA credentials
+.config/ima/
+
+# Environment files
+.env
+.env.*
+
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
