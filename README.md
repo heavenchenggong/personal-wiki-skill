@@ -17,6 +17,7 @@
 | **Ingest** | "处理新内容"、"帮我 ingest" | 从三个来源拉取新内容写入 Wiki |
 | **Query** | "wiki 里有没有关于 XX" | 检索 Wiki 综合回答 |
 | **Lint** | "检查知识库"、"整理 wiki" | 发现孤立页面、内容矛盾等问题 |
+| **Visualize** | "看看 wiki 长什么样"、"生成关系图" | 一键把 Wiki 转成单文件交互式知识图谱 HTML |
 | **Demo 生成** | "帮我做一个 XX 客户的 demo" | 基于模板替换客户信息 |
 
 ## 安装
@@ -96,9 +97,20 @@ wiki 里有没有关于 SAP AI 的内容？
 # Lint
 帮我检查一下知识库
 
+# Visualize（生成交互式知识图谱）
+看看我的 wiki 长什么样
+# 或直接跑脚本：
+python3 scripts/viz/visualize.py   # 仅依赖 pyyaml，输出 ~/wiki/wiki-graph.html
+
 # Demo 定制
 帮我做一个针对[客户名]（[行业]行业）的 demo
 ```
+
+### 关于 Visualize
+
+把 `~/wiki/pages/` 转成单文件交互式知识图谱（cytoscape 力导向图 + 节点详情面板），数据不出本地——**Obsidian 平替**。
+
+可视化代码 vendored 自 [Google Open Knowledge Format (OKF)](https://github.com/GoogleCloudPlatform/knowledge-catalog) viewer（Apache-2.0，LICENSE 见 `scripts/viz/OKF-LICENSE.md`），仅依赖 `pyyaml`，并打了 `[[双链]]` 补丁以支持 Obsidian 式 wikilink（OKF 原版只认 `[text](path.md)` 标准链接）。
 
 ## Wiki 结构
 
